@@ -1,0 +1,30 @@
+{
+  "name": "debugger-skill",
+  "version": "1.0.0",
+  "description": "Universal AI-assisted debugging skill for systematic problem diagnosis and resolution",
+  "keywords": [
+    "pi-package",
+    "pi-skill",
+    "agent-skills",
+    "debugging",
+    "troubleshooting",
+    "root-cause-analysis",
+    "bug-fix",
+    "ai-coding-agent"
+  ],
+  "author": "AI Assistant",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/debugger-skill"
+  },
+  "pi": {
+    "skills": ["./SKILL.md"],
+    "image": "https://raw.githubusercontent.com/your-username/debugger-skill/main/assets/debugger-skill.png"
+  },
+  "files": [
+    "SKILL.md",
+    "references/",
+    "templates/"
+  ]
+}
