@@ -8,16 +8,20 @@ metadata:
   keywords: [debugging, troubleshooting, root-cause-analysis, error-handling, bug-fix]
 ---
 
-> ⚠️ **MANDATORY PREREQUISITE (READ BEFORE EXECUTING ANY DEBUGGING WORKFLOW)**
+> ⚠️ **LOADING STRATEGY** — This skill uses layered loading to minimize context consumption. Load files progressively as the workflow demands:
 >
-> Before entering any phase of the debugging workflow, you **MUST** read **ALL** files in `references/` completely and thoroughly. Do not skip, skim, or proceed without loading every one of these files:
+> | Stage | Trigger | Load |
+> |-------|---------|------|
+> | 1. Activation | Problem signal detected | [`references/trigger-rules.md`](references/trigger-rules.md) |
+> | 2. Workflow entry | Trigger confirmed, entering Phase 1 | [`references/five-phase-workflow.md`](references/five-phase-workflow.md) |
+> | 3. Special scenario | Intermittent bug, performance, environment, multiple issues, or insufficient info | [`references/special-scenarios.md`](references/special-scenarios.md) |
+> | 4. Reference | Unsure about flow execution | [`references/examples.md`](references/examples.md) |
 >
-> - `references/trigger-rules.md` — Full signal detection logic
-> - `references/five-phase-workflow.md` — Detailed phase procedures
-> - `references/special-scenarios.md` — Edge case handling
-> - `references/examples.md` — Annotated walkthroughs
->
-> These files contain essential procedures, decision trees, and templates that are **not optional** — the abbreviated summaries in this file are not sufficient to execute the workflow correctly. Proceeding without loading all references will result in incomplete or incorrect debugging sessions.
+> **Rules**:
+> - Stage 1 is **mandatory** upon activation — always load `trigger-rules.md` first.
+> - Stage 2 is **mandatory** before entering Phase 1 — you cannot execute workflow phases without it.
+> - Stages 3 and 4 are **situational** — load only when the condition applies.
+> - Load [`templates/debug-report.md`](templates/debug-report.md) at Phase 6 when producing the final report.
 
 # Debugger Skill
 
@@ -61,51 +65,16 @@ See [references/trigger-rules.md](references/trigger-rules.md) for full detectio
 
 ## Six-Phase Workflow
 
-### Phase 1: Context Gathering
-Collect complete problem context before any analysis:
-- Error message (full, untruncated) + stack trace
-- Environment (language, version, OS, dependencies, runtime)
-- Reproduction conditions (steps, frequency, inputs)
-- Recent changes (files, dependencies, config, commits)
-- Expected vs. actual behavior
+Detailed procedures for each phase are in [`references/five-phase-workflow.md`](references/five-phase-workflow.md). Load that file before executing any phase. Quick roadmap:
 
-### Phase 2: Reproduce
-Confirm the problem is real and establish a verifiable baseline:
-- Attempt reproduction mentally or in environment
-- If reproducible → proceed to Phase 3
-- If intermittent → document known triggers, analyze race conditions / state dependencies
-- Record baseline state and exact reproduction steps
-
-### Phase 3: Isolate Root Cause
-Find the true source, not just symptoms. Analysis approaches:
-- **Top-down**: Trace from error point up the call stack
-- **Bottom-up**: Follow data from origin through transformations
-- **Diff analysis**: Compare working vs. broken versions
-- **Hypothesis testing**: Form and verify/falsify specific root cause hypotheses
-
-Root cause categories: syntax/compile, runtime, logic, data, environment, performance, concurrency.
-
-### Phase 4: Design Fix
-Design the minimal, safest, correct fix:
-- Smallest possible change addressing root cause directly
-- No "bonus" refactoring or optimization
-- Must be verifiable after implementation
-- Assess risk level (high/medium/low)
-
-### Phase 5: Implement
-Execute the fix precisely:
-- Follow the Phase 4 design strictly
-- Match surrounding code style
-- Self-review: does this fix the root cause (not the symptom)?
-
-### Phase 6: Validate
-Confirm the fix works and no regressions:
-- **Direct**: Re-execute reproduction steps, confirm error is gone
-- **Related tests**: Run unit/integration tests for modified code
-- **Regression**: Check for side effects on other functionality
-- **Boundary**: Test edge cases and error inputs
-
-See [references/five-phase-workflow.md](references/five-phase-workflow.md) for detailed procedures.
+| Phase | Goal | Deliverable |
+|-------|------|-------------|
+| 1. Context Gathering | Collect error, env, repro steps, recent changes | Complete problem snapshot |
+| 2. Reproduce | Confirm the problem is real | Reproduction confirmation + steps |
+| 3. Isolate Root Cause | Find true source, not symptom | Root cause type + location |
+| 4. Design Fix | Minimal, safest, verifiable fix | Fix strategy + risk assessment |
+| 5. Implement | Execute the fix precisely | Code diff |
+| 6. Validate | Confirm fix works, no regressions | Validation results |
 
 ## Output Template
 
