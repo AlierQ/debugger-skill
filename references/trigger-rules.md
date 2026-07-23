@@ -13,7 +13,7 @@ User explicitly expresses a problem or asks for help:
 | Result question | "Why is this wrong?", "Why is the result empty?", "Why undefined?" |
 | Pasted diagnostics | User pastes a stack trace, error log, console output, screenshot |
 
-**Decision**: Immediate trigger — enter Phase 0.
+**Decision**: Immediate trigger — enter Phase 1.
 
 ## Signal Type B: Implicit Problem Signals
 
@@ -116,4 +116,4 @@ or:
 
 > "It sounds like [observed phenomenon] is a case where expectations aren't being met. May I analyze the potential causes?"
 
-Only proceed to Phase 0 after user confirms.
+Only proceed to Phase 1 after user confirms.

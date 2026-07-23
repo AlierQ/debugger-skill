@@ -1,6 +1,6 @@
 # Five-Phase Workflow — Detailed Procedures
 
-## Phase 0: Context Gathering
+## Phase 1: Context Gathering
 
 **Goal**: Obtain complete problem context to avoid misdiagnosis from insufficient information.
 
@@ -42,7 +42,7 @@
 
 ---
 
-## Phase 1: Reproduce
+## Phase 2: Reproduce
 
 **Goal**: Confirm the problem is real and establish a verifiable baseline.
 
@@ -54,7 +54,7 @@
    - If logic problem, construct minimal test case
 
 2. **Confirm Reproduction Result**
-   - Reproducible → proceed to Phase 2
+   - Reproducible → proceed to Phase 3
    - Not reproducible → check for missing critical conditions, confirm with user
    - Intermittent → document known trigger conditions, analyze potential race conditions / state dependencies
 
@@ -69,7 +69,7 @@
 
 ---
 
-## Phase 2: Isolate Root Cause
+## Phase 3: Isolate Root Cause
 
 **Goal**: Find the true source of the problem, not the surface symptom.
 
@@ -119,7 +119,7 @@ Form verifiable hypotheses for each possible root cause:
 
 ---
 
-## Phase 3: Design Fix
+## Phase 4: Design Fix
 
 **Goal**: Design the minimal, safest, most correct fix.
 
@@ -159,28 +159,26 @@ Form verifiable hypotheses for each possible root cause:
 
 ---
 
-## Phase 4: Implement Fix
+## Phase 5: Implement Fix
 
 **Goal**: Execute the fix precisely while maintaining code quality.
 
+> **Backup policy**: Skip backups, stashes, or temporary branches unless the user explicitly requests one. The fix should be small and easily reversible by design.
+
 ### Steps
 
-1. **Backup/Mark**
-   - For important code, record current state first
-   - Consider using git stash or temporary branch
-
-2. **Implement as Designed**
-   - Strictly follow Phase 3 plan
+1. **Implement as Designed**
+   - Strictly follow Phase 4 plan
    - No unplanned additions
    - Match coding style of surrounding code
 
-3. **Self-Review**
+2. **Self-Review**
    - Does the fix truly address the root cause (not the symptom)?
    - Is there a cleaner implementation?
    - Are all related edge cases handled?
    - Are variable names clear?
 
-4. **Documentation (if needed)**
+3. **Documentation (if needed)**
    - If fix involves non-obvious logic, add explanatory comment
    - Format: `// FIX: [brief description] - [reason]`
    - Don't add redundant comments for obvious fixes
@@ -191,29 +189,29 @@ Form verifiable hypotheses for each possible root cause:
 
 ---
 
-## Phase 5: Validate
+## Phase 6: Validate
 
 **Goal**: Confirm the fix works and no regressions were introduced.
 
 ### Validation Levels
 
-#### 5.1 Direct Validation (Required)
+#### 6.1 Direct Validation (Required)
 - Re-execute reproduction steps
 - Confirm error no longer occurs
 - Confirm expected behavior is correct
 
-#### 5.2 Related Tests (Strongly Recommended)
+#### 6.2 Related Tests (Strongly Recommended)
 - Run unit tests for modified files
 - Run integration tests (if interface/module interaction involved)
 - Run type checks (TypeScript / Flow / mypy, etc.)
 - Run linter (ESLint / Prettier / Black, etc.)
 
-#### 5.3 Regression Check (Important)
+#### 6.3 Regression Check (Important)
 - Did the change affect other functionality?
 - Are there side effects?
 - If public API was modified, is backward compatibility preserved?
 
-#### 5.4 Boundary Validation (As Needed)
+#### 6.4 Boundary Validation (As Needed)
 - Test edge conditions
 - Test invalid inputs
 - Test concurrent scenarios (if concurrency fix)
@@ -223,7 +221,7 @@ Form verifiable hypotheses for each possible root cause:
 | Result | Action |
 |--------|--------|
 | Validation passes | Fix complete, proceed to summary |
-| Validation fails | Return to Phase 2, re-analyze root cause |
+| Validation fails | Return to Phase 3, re-analyze root cause |
 | New issues discovered | Document, handle after current fix is complete |
 | Cannot validate | Inform user of risk, suggest adding tests |
 

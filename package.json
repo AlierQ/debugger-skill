@@ -12,15 +12,14 @@
     "bug-fix",
     "ai-coding-agent"
   ],
-  "author": "AI Assistant",
+  "author": "AlierQ",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/your-username/debugger-skill"
+    "url": "https://github.com/AlierQ/debugger-skill"
   },
   "pi": {
-    "skills": ["./SKILL.md"],
-    "image": "https://raw.githubusercontent.com/your-username/debugger-skill/main/assets/debugger-skill.png"
+    "skills": ["./SKILL.md"]
   },
   "files": [
     "SKILL.md",

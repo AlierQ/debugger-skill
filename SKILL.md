@@ -8,9 +8,20 @@ metadata:
   keywords: [debugging, troubleshooting, root-cause-analysis, error-handling, bug-fix]
 ---
 
+> ⚠️ **MANDATORY PREREQUISITE (READ BEFORE EXECUTING ANY DEBUGGING WORKFLOW)**
+>
+> Before entering any phase of the debugging workflow, you **MUST** read **ALL** files in `references/` completely and thoroughly. Do not skip, skim, or proceed without loading every one of these files:
+>
+> - `references/trigger-rules.md` — Full signal detection logic
+> - `references/five-phase-workflow.md` — Detailed phase procedures
+> - `references/special-scenarios.md` — Edge case handling
+> - `references/examples.md` — Annotated walkthroughs
+>
+> These files contain essential procedures, decision trees, and templates that are **not optional** — the abbreviated summaries in this file are not sufficient to execute the workflow correctly. Proceeding without loading all references will result in incomplete or incorrect debugging sessions.
+
 # Debugger Skill
 
-A universal, model-agnostic debugging methodology for AI coding agents. Follows a disciplined five-phase workflow: context gathering → reproduction → root cause isolation → fix design → implementation → validation.
+A universal, model-agnostic debugging methodology for AI coding agents. Follows a disciplined six-phase workflow: context gathering → reproduction → root cause isolation → fix design → implementation → validation.
 
 ## Core Principles
 
@@ -26,12 +37,12 @@ A universal, model-agnostic debugging methodology for AI coding agents. Follows 
 ┌─────────────────────────────────────────┐
 │           DEBUGGER SKILL                 │
 ├─────────────────────────────────────────┤
-│  0. Gather context (error, env, repro)  │
-│  1. Reproduce the problem               │
-│  2. Isolate root cause                  │
-│  3. Design the fix                      │
-│  4. Implement the fix                   │
-│  5. Validate the fix                    │
+│  1. Gather context (error, env, repro)  │
+│  2. Reproduce the problem               │
+│  3. Isolate root cause                  │
+│  4. Design the fix                      │
+│  5. Implement the fix                   │
+│  6. Validate the fix                    │
 ├─────────────────────────────────────────┤
 │  Investigate → Reproduce → Root Cause   │
 │  → Design → Implement → Validate        │
@@ -48,9 +59,9 @@ This skill activates on **problem signal detection**, not just explicit keywords
 
 See [references/trigger-rules.md](references/trigger-rules.md) for full detection logic and decision flow.
 
-## Five-Phase Workflow
+## Six-Phase Workflow
 
-### Phase 0: Context Gathering
+### Phase 1: Context Gathering
 Collect complete problem context before any analysis:
 - Error message (full, untruncated) + stack trace
 - Environment (language, version, OS, dependencies, runtime)
@@ -58,14 +69,14 @@ Collect complete problem context before any analysis:
 - Recent changes (files, dependencies, config, commits)
 - Expected vs. actual behavior
 
-### Phase 1: Reproduce
+### Phase 2: Reproduce
 Confirm the problem is real and establish a verifiable baseline:
 - Attempt reproduction mentally or in environment
-- If reproducible → proceed to Phase 2
+- If reproducible → proceed to Phase 3
 - If intermittent → document known triggers, analyze race conditions / state dependencies
 - Record baseline state and exact reproduction steps
 
-### Phase 2: Isolate Root Cause
+### Phase 3: Isolate Root Cause
 Find the true source, not just symptoms. Analysis approaches:
 - **Top-down**: Trace from error point up the call stack
 - **Bottom-up**: Follow data from origin through transformations
@@ -74,20 +85,20 @@ Find the true source, not just symptoms. Analysis approaches:
 
 Root cause categories: syntax/compile, runtime, logic, data, environment, performance, concurrency.
 
-### Phase 3: Design Fix
+### Phase 4: Design Fix
 Design the minimal, safest, correct fix:
 - Smallest possible change addressing root cause directly
 - No "bonus" refactoring or optimization
 - Must be verifiable after implementation
 - Assess risk level (high/medium/low)
 
-### Phase 4: Implement
+### Phase 5: Implement
 Execute the fix precisely:
-- Follow the Phase 3 design strictly
+- Follow the Phase 4 design strictly
 - Match surrounding code style
 - Self-review: does this fix the root cause (not the symptom)?
 
-### Phase 5: Validate
+### Phase 6: Validate
 Confirm the fix works and no regressions:
 - **Direct**: Re-execute reproduction steps, confirm error is gone
 - **Related tests**: Run unit/integration tests for modified code
@@ -98,49 +109,15 @@ See [references/five-phase-workflow.md](references/five-phase-workflow.md) for d
 
 ## Output Template
 
-After every debugging session, output a structured report:
-
-```
-## 🔍 Debug Report
-
-### Problem Summary
-[One-line description]
-
-### Reproduction
-- Status: ✅ Reproduced / ⚠️ Intermittent / ❌ Not reproduced
-- Steps: [numbered steps]
-
-### Root Cause
-- Type: [syntax/runtime/logic/data/environment/performance/concurrency]
-- Location: [file:line / function]
-- Description: [essence of the problem]
-
-### Fix
-- Strategy: [chosen approach]
-- Files: [list]
-- Risk: [high/medium/low]
-
-### Changes
-```diff
-[diff]
-```
-
-### Validation
-- Direct: ✅ Pass / ❌ Fail
-- Tests: [results]
-- Regression: [results]
-
-### Recommendations
-[preventive suggestions if applicable]
-```
+After every debugging session, output a structured report using the template in [`templates/debug-report.md`](templates/debug-report.md).
 
 ## Anti-Patterns (Forbidden)
 
 | ❌ Anti-Pattern | ✅ Correct |
 |---|---|
-| Jump to fix on seeing error | Complete Phase 2 root cause analysis first |
+| Jump to fix on seeing error | Complete Phase 3 root cause analysis first |
 | Large-scale refactoring "while at it" | Minimal change; refactor separately |
-| Skip verification | Mandatory Phase 5 validation |
+| Skip verification | Mandatory Phase 6 validation |
 | Ignore edge cases | Analyze and handle related boundaries |
 | No record of fix | Use the debug report template |
 | Overconfidence | Stay skeptical; let verification speak |
@@ -159,18 +136,18 @@ See [references/special-scenarios.md](references/special-scenarios.md) for detai
 
 ## Skill Collaboration
 
-This skill operates independently. When other skills are available:
+This skill operates independently and never requires other skills to function. If your platform provides complementary skills, they can optionally enhance the workflow:
 
-| Scenario | Collaborate with | Mode |
-|----------|-----------------|------|
-| Writing tests during Phase 5 | test-skill / qa-skill | Delegate |
-| Architecture changes needed post-fix | refactor-skill | Sequential |
-| Post-fix code review | review-skill | Parallel |
-| P0/P1 production incidents | incident-response-skill | Escalate |
-| Database changes needed | database-migration-skill | Sequential |
-| Security vulnerability fix | security-skill | Joint |
+| Scenario | If available, consider | Mode |
+|----------|------------------------|------|
+| Writing tests during Phase 6 | A testing / QA skill | Delegate |
+| Architecture changes needed post-fix | A refactoring skill | Sequential |
+| Post-fix code review | A code review skill | Parallel |
+| P0/P1 production incidents | An incident response skill | Escalate |
+| Database changes needed | A database migration skill | Sequential |
+| Security vulnerability fix | A security skill | Joint |
 
-Principles: debugger-skill owns the five-phase flow, never blocks on unavailable collaborators, and aggregates all results into the debug report.
+Principles: debugger-skill owns the six-phase flow, never blocks on unavailable collaborators, and aggregates all results into the debug report.
 
 ## References
 
