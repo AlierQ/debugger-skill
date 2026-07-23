@@ -17,19 +17,27 @@ AI coding agents are powerful but often rush to patch symptoms rather than diagn
 
 ## Installation
 
-### Method 1: Ask your AI assistant
+### Ask your AI assistant
 
 Copy the line below and send it to your AI coding agent:
 
-> Install debugger-skill for me: curl -sSL https://raw.githubusercontent.com/AlierQ/debugger-skill/main/install.sh | bash -s -- --self
+> Install debugger-skill from https://github.com/AlierQ/debugger-skill
 
-### Method 2: Run the installer directly
+### Manual
 
 ```bash
-curl -sSL https://raw.githubusercontent.com/AlierQ/debugger-skill/main/install.sh | bash
-```
+# pi
+git clone https://github.com/AlierQ/debugger-skill ~/.pi/agent/skills/debugger-skill
 
-Use arrow keys to navigate, space to select targets, enter to confirm.
+# Claude Code
+git clone https://github.com/AlierQ/debugger-skill ~/.claude/skills/debugger-skill
+
+# Codex / Codex CLI
+git clone https://github.com/AlierQ/debugger-skill ~/.codex/skills/debugger-skill
+
+# Global (Agent Skills standard)
+git clone https://github.com/AlierQ/debugger-skill ~/.agents/skills/debugger-skill
+```
 
 Once installed, describe a bug in any session to activate (or use `/skill:debugger-skill`).
 
@@ -157,19 +165,27 @@ AI 编程助手虽然强大，但常常急于修补症状而非诊断病因。�
 
 ### 安装
 
-#### 方式一：让 AI 助手帮你安装
+#### 让 AI 助手帮你安装
 
 复制下面这句话，发给你的 AI 编程助手：
 
-> 帮我安装 debugger-skill：curl -sSL https://raw.githubusercontent.com/AlierQ/debugger-skill/main/install.sh | bash -s -- --self
+> 帮我安装 debugger-skill：https://github.com/AlierQ/debugger-skill
 
-#### 方式二：手动运行安装脚本
+#### 手动安装
 
 ```bash
-curl -sSL https://raw.githubusercontent.com/AlierQ/debugger-skill/main/install.sh | bash
-```
+# pi
+git clone https://github.com/AlierQ/debugger-skill ~/.pi/agent/skills/debugger-skill
 
-上下键移动，空格选择，回车确认。
+# Claude Code
+git clone https://github.com/AlierQ/debugger-skill ~/.claude/skills/debugger-skill
+
+# Codex / Codex CLI
+git clone https://github.com/AlierQ/debugger-skill ~/.codex/skills/debugger-skill
+
+# 全局（Agent Skills 标准）
+git clone https://github.com/AlierQ/debugger-skill ~/.agents/skills/debugger-skill
+```
 
 安装后直接在会话中描述 bug 即可激活（或手动调用 `/skill:debugger-skill`）。
 
