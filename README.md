@@ -18,7 +18,7 @@ AI coding agents are powerful but often rush to patch symptoms rather than diagn
 ## Installation
 
 ```bash
-curl -sSL https://raw.githubusercontent.com/your-username/debugger-skill/main/install.sh | bash
+curl -sSL https://raw.githubusercontent.com/AlierQ/debugger-skill/main/install.sh | bash
 ```
 
 脚本会自动检测你使用的 agent 工具并安装到正确位置。安装后直接在会话中描述 bug 即可激活（或手动调用 `/skill:debugger-skill`）。
@@ -148,7 +148,7 @@ AI 编程助手虽然强大，但常常急于修补症状而非诊断病因。�
 ### 安装
 
 ```bash
-curl -sSL https://raw.githubusercontent.com/your-username/debugger-skill/main/install.sh | bash
+curl -sSL https://raw.githubusercontent.com/AlierQ/debugger-skill/main/install.sh | bash
 ```
 
 脚本会自动检测你使用的 agent 工具并安装到正确位置。安装后直接在会话中描述 bug 即可激活（或手动调用 `/skill:debugger-skill`）。
